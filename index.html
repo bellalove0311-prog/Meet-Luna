@@ -1,19 +1,73 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080e27">
-<meta name="description" content="Meet the Luna. A quiet space for cosmic dreams.">
-<title>Meet the Luna</title>
+<meta name="description" content="Lucky Luna의 학습 공간. 작은 퀘스트로 하나씩 배우고 기억해요.">
+<title>Lucky Luna | 학습 탐험 공간</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#080e27}body{min-height:100svh;display:grid;place-items:center}main{width:100%}img{display:block;width:100%;height:auto;max-height:100svh;object-fit:contain}
-.site-nav{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;padding:.78rem 1.1rem;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:rgba(8,14,39,.86);color:#f2f5ff;text-decoration:none;font:650 14px/1 system-ui,sans-serif;box-shadow:0 8px 24px #0005;backdrop-filter:blur(10px)}.site-nav:hover{background:#26376c}</style>
+:root{color-scheme:dark;--night:#080e27;--panel:#101a3c;--panel2:#14214a;--line:rgba(194,216,255,.14);--ink:#f2f5ff;--muted:#a9b8d5;--moon:#d6e8ff;--lav:#c9b5ff;--pink:#e9b7df;--gold:#f3d89b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 82% 0%,#24356766 0,transparent 32%),radial-gradient(ellipse at 8% 55%,#32234c55 0,transparent 28%),var(--night);color:var(--ink);font-family:Inter,"Pretendard","Apple SD Gothic Neo",system-ui,sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}button,a{-webkit-tap-highlight-color:transparent}.wrap{width:min(1120px,calc(100% - 40px));margin:0 auto}.header{height:82px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#dceaff;font-size:23px;background:radial-gradient(circle at 35% 30%,#e8f2ff,#89a9e8 42%,#354b84 72%);box-shadow:0 0 28px #9fc4ff48}.brand-name{font:700 13px/1.3 Georgia,serif;letter-spacing:.22em}.brand-sub{font-size:10px;color:#91a5cc;letter-spacing:.18em;margin-top:4px}.nav-link{font-size:13px;color:#dce5f8;border:1px solid var(--line);border-radius:999px;padding:10px 16px;background:#ffffff08;transition:.2s}.nav-link:hover{background:#ffffff14;border-color:#d6e8ff55}
+.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;padding:28px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(118deg,#111a3ce8,#17244acc);box-shadow:0 22px 70px #0003}.hero:before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;right:20%;top:-230px;background:#8bb8ff1c;filter:blur(10px);pointer-events:none}.hero-copy{padding:18px 0 18px 10px;position:relative;z-index:1}.kicker{display:inline-flex;align-items:center;gap:8px;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#c4d9ff}.kicker:before{content:"";width:18px;height:1px;background:var(--pink)}h1{font:500 clamp(32px,4.2vw,50px)/1.2 Georgia,"Batang",serif;letter-spacing:-.035em;margin:17px 0 14px}h1 em{font-weight:400;color:#d5c5ff}.hero-copy p{max-width:430px;color:var(--muted);font-size:15px;line-height:1.8;margin:0 0 24px}.primary-link{display:inline-flex;align-items:center;gap:12px;border-radius:999px;padding:12px 17px;background:linear-gradient(115deg,#dbeaff,#c8c0ff);color:#182447;font-size:13px;font-weight:800;box-shadow:0 6px 22px #a6bcff30;transition:transform .2s,box-shadow .2s}.primary-link:hover{transform:translateY(-2px);box-shadow:0 9px 28px #a6bcff55}.arrow{font-size:17px;line-height:1}.hero-art{position:relative;z-index:1;border:1px solid #d5e5ff26;border-radius:20px;overflow:hidden;background:#0b1431;box-shadow:0 14px 35px #050a1d80}.hero-art img{display:block;width:100%;height:auto;aspect-ratio:1672/941;object-fit:cover}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:44px 2px 18px}.section-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#9db3db;font-weight:800}.section-head h2{font:500 27px/1.2 Georgia,"Batang",serif;margin:7px 0 0}.section-head p{font-size:13px;color:var(--muted);margin:0 0 2px}
+.courses{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:15px}.course-card,.next-card{min-height:258px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(145deg,#132047,#0e1735);position:relative;overflow:hidden}.course-card{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;padding:24px 26px}.course-card:after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;right:5%;top:-135px;background:#bcaaff14;filter:blur(2px)}.course-info{position:relative;z-index:1}.course-tag{font-size:10px;font-weight:800;letter-spacing:.17em;color:#d9c6ff;text-transform:uppercase}.course-info h3{font:600 29px/1.2 Georgia,"Batang",serif;margin:12px 0 9px}.course-info p{max-width:340px;color:var(--muted);font-size:13px;line-height:1.7;margin:0}.stats{display:flex;flex-wrap:wrap;gap:7px;margin:17px 0 19px}.stat{font-size:11px;color:#c8d5ef;padding:6px 9px;border:1px solid #dae6ff20;border-radius:999px;background:#ffffff06}.course-link{display:inline-flex;align-items:center;gap:8px;color:#e4edff;font-size:12px;font-weight:800}.course-link span{color:var(--gold);font-size:17px;transition:transform .2s}.course-link:hover span{transform:translateX(3px)}.element-art{position:relative;z-index:1;justify-self:end;display:grid;grid-template-columns:repeat(4,52px);gap:7px;transform:rotate(-4deg)}.element-tile{height:61px;border:1px solid #c9d9ff32;border-radius:11px;background:linear-gradient(145deg,#263967d9,#152347eb);display:flex;flex-direction:column;justify-content:center;align-items:center;box-shadow:0 6px 14px #03081744}.element-tile small{font-size:8px;color:#aebfdf;line-height:1}.element-tile b{font:700 20px/1.1 Georgia,serif;color:#e1ecff;margin-top:4px}.element-tile:nth-child(3n){background:linear-gradient(145deg,#47345f,#202548)}.element-tile:nth-child(4n){border-color:#e4c7e94a}.next-card{padding:23px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,#111a37,#10172f);border-style:dashed}.next-top{display:flex;align-items:center;justify-content:space-between}.soon{font-size:9px;letter-spacing:.18em;color:#b9c8e6;border:1px solid #b9c8e630;border-radius:99px;padding:6px 9px}.plus{width:34px;height:34px;border:1px solid #cad8f328;border-radius:50%;display:grid;place-items:center;color:#d8e6ff;font-size:20px}.next-card h3{font:500 22px/1.3 Georgia,"Batang",serif;margin:18px 0 8px}.next-card p{font-size:13px;color:var(--muted);line-height:1.7;margin:0;max-width:280px}.next-foot{font-size:11px;color:#8599bd;margin-top:18px}
+.flow{margin:16px 0 52px;padding:15px 18px;border:1px solid #b9d0ff14;border-radius:16px;background:#ffffff04;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;color:#b5c5e1;font-size:11px}.flow strong{color:#e7edfc;font-weight:700}.flow .sep{color:#879bc0}.footer{border-top:1px solid #d4e1ff14;padding:18px 0 26px;color:#7588ad;font-size:10px;letter-spacing:.08em;display:flex;justify-content:space-between;gap:12px}.footer span:last-child{color:#9baed0}
+@media(max-width:760px){.wrap{width:min(100% - 28px,560px)}.header{height:72px}.hero{grid-template-columns:1fr;gap:20px;padding:22px;border-radius:23px}.hero-copy{padding:8px 2px 0}.hero-copy p{font-size:14px}.hero-art{order:2}.section-head{display:block;margin-top:34px}.section-head p{margin-top:8px}.courses{grid-template-columns:1fr}.course-card{min-height:245px;padding:21px;grid-template-columns:1fr .72fr}.element-art{grid-template-columns:repeat(2,45px);gap:6px}.element-tile{height:52px}.element-tile b{font-size:17px}.course-info h3{font-size:26px}.next-card{min-height:190px}.footer{margin-top:28px}}
+@media(max-width:420px){.brand-name{font-size:12px}.nav-link{font-size:11px;padding:9px 12px}.hero{padding:18px}.course-card{grid-template-columns:1fr;padding:20px}.element-art{display:none}.course-info p{max-width:none}.section-head h2{font-size:24px}.flow{justify-content:flex-start;gap:8px}.flow .sep{display:none}.flow strong{padding:4px 7px;border-radius:8px;background:#ffffff08}}
+</style>
 </head>
 <body>
-<main id="home">
-<img src="./assets/meet-the-luna.png" width="1672" height="941" alt="Meet the Luna — A little closer to the stars. A quiet space for cosmic dreams. A pale blue full moon glows over a navy lunar landscape with pink and purple clouds." fetchpriority="high">
-<a class="site-nav" href="./periodic-table/">원소 기호 외우기 →</a>
-</main>
+<div class="wrap">
+  <header class="header">
+    <a class="brand" href="./" aria-label="Lucky Luna 홈">
+      <span class="brand-mark" aria-hidden="true">☾</span>
+      <span><span class="brand-name">LUCKY LUNA</span><span class="brand-sub" style="display:block">STUDY SPACE</span></span>
+    </a>
+    <a class="nav-link" href="#courses">학습 둘러보기&nbsp; ↓</a>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="welcome-title">
+      <div class="hero-copy">
+        <div class="kicker">A little closer to the stars</div>
+        <h1 id="welcome-title">배움이 별처럼<br><em>모이는 곳</em></h1>
+        <p>궁금한 주제를 작은 퀘스트로 바꿔 하나씩 배워봐요. 오늘의 첫 번째 탐험이 여기서 시작돼요.</p>
+        <a class="primary-link" href="#courses">학습 공간 둘러보기 <span class="arrow">↘</span></a>
+      </div>
+      <div class="hero-art"><img src="./assets/meet-the-luna.png" width="1672" height="941" alt="보랏빛 구름과 푸른 달이 빛나는 Lucky Luna의 밤하늘" fetchpriority="high"></div>
+    </section>
+    <section id="courses" aria-labelledby="courses-title">
+      <div class="section-head">
+        <div><div class="section-label">Your study library</div><h2 id="courses-title">오늘의 학습 공간</h2></div>
+        <p>한 주제씩, 내 속도로 탐험하기</p>
+      </div>
+      <div class="courses">
+        <article class="course-card">
+          <div class="course-info">
+            <div class="course-tag">01 &nbsp;·&nbsp; Science quest</div>
+            <h3>원소 기호<br>외우기</h3>
+            <p>수소부터 오가네손까지, 원소 기호 118개를 카드와 퀴즈로 익혀요.</p>
+            <div class="stats"><span class="stat">118개 원소</span><span class="stat">12개 섹션</span><span class="stat">100점 테스트</span></div>
+            <a class="course-link" href="./periodic-table/">학습 시작하기 <span>→</span></a>
+          </div>
+          <div class="element-art" aria-hidden="true">
+            <div class="element-tile"><small>1</small><b>H</b></div><div class="element-tile"><small>2</small><b>He</b></div>
+            <div class="element-tile"><small>3</small><b>Li</b></div><div class="element-tile"><small>4</small><b>Be</b></div>
+            <div class="element-tile"><small>6</small><b>C</b></div><div class="element-tile"><small>8</small><b>O</b></div>
+            <div class="element-tile"><small>11</small><b>Na</b></div><div class="element-tile"><small>26</small><b>Fe</b></div>
+          </div>
+        </article>
+        <article class="next-card">
+          <div class="next-top"><span class="soon">NEXT CHAPTER</span><span class="plus" aria-hidden="true">+</span></div>
+          <div><h3>다음엔 어떤 걸<br>배워볼까요?</h3><p>새로운 주제가 추가되면 이 학습 공간에서 바로 이어서 만날 수 있어요.</p></div>
+          <div class="next-foot">MORE TOPICS, SAME LITTLE STEPS</div>
+        </article>
+      </div>
+      <div class="flow" aria-label="학습 순서"><strong>외우기</strong><span class="sep">→</span><strong>확인하기</strong><span class="sep">→</span><strong>100점 테스트</strong><span class="sep">→</span><strong>게임하기</strong></div>
+    </section>
+  </main>
+  <footer class="footer"><span>LUCKY LUNA &nbsp;·&nbsp; STUDY SPACE</span><span>Small steps, bright ideas.</span></footer>
+</div>
 </body>
 </html>
